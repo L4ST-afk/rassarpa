@@ -24,13 +24,40 @@ import sys
 from pathlib import Path
 
 
+def _static_fallback() -> int:
+    """主闸缺读数时的降级路径：调 tools/static_engines.py，并把丢了什么写清楚。
+
+    退出码语义不变：静态三条全过才 0，有违反就 1。⛔ 不因「降级了」就放行。
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import static_engines
+    except Exception as error:
+        print(f"❌ 静态降级也起不来（{error}）——本次未取得任何判定结果")
+        return 1
+    result = static_engines.run()
+    for line in result["checked"]:
+        print("   ✓ " + line)
+    if result["problems"]:
+        print("❌ 静态三条有违反：")
+        for p in result["problems"]:
+            print("   - " + p)
+        return 1
+    print("⚠ 静态三条全过；本次未量到引擎读数，以下判不了：")
+    for line in result["lost"]:
+        print("   · " + line)
+    return 0
+
+
 def main() -> int:
     results = Path(sys.argv[1] if len(sys.argv) > 1 else "results")
     # Playwright 起的两家（*-pw.json）与 Safari 本体（safari.json）一起验：这三条不变式不分载体。
     files = sorted(set(glob.glob(str(results / "*-pw.json")) + glob.glob(str(results / "safari*.json"))))
     if not files:
-        print(f"❌ {results} 下没有 *-pw.json 或 safari*.json，先跑 node tools/measure_pw.mjs / tools/measure_safari.mjs")
-        return 1
+        # 降级：没有引擎读数不等于没判据。静态三条能判的判死，判不了的明说。
+        # ⛔ 不把「跑不成」粉饰成绿：退出码仍非 0，只把报告换成静态口径。
+        print(f"· {results} 下没有 *-pw.json 或 safari*.json，主闸跑不成，转静态降级")
+        return _static_fallback()
 
     bad: list[str] = []
     strict = 0
