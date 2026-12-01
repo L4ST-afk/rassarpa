@@ -2,6 +2,10 @@
 
 `[中文](CHANGELOG.md) · [English](CHANGELOG.en.md)`
 
+## 未发版（2026-12-02）· 命名补一句出处
+
+- README 命名行补谢灵运与罗浮山出处、「罗列／浮沉」对句与蛇的姿态，读者不必另翻考据卷。
+
 ## 未发版（2026-11-27）· 磁盘回收：测试入口守卫＋缓存只读盘点
 
 - **`tests/test_spacing.py` 修入口**：打印与 `sys.exit` 原写在模块顶层，unittest discover 一 import 就 SystemExit，整仓测试被这一份文件炸停（用例全绿却闸红，属误伤）。现收进 `__main__` 守卫，另加 unittest 入口，两条跑法共读同一张 CASES 表（⛔ 不另存第二份断言）。直跑 ALL OK、discover 7 tests OK。

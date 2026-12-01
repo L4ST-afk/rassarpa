@@ -2,6 +2,10 @@
 
 [中文](CHANGELOG.md) · English
 
+## Unreleased (2026-12-02) · naming gains its source line
+
+- The README naming line now carries the Xie Lingyun / Mount Luofu source, the 罗列／浮沉 couplet and the snake's posture, so readers need not open a separate volume.
+
 ## Unreleased (2026-11-27) · Disk reclaim: test-entry guard + read-only cache inventory
 
 - **`tests/test_spacing.py` entry fixed**: printing and `sys.exit` used to live at module top level, so unittest discover hit SystemExit on import and halted the whole suite (cases all green yet gate red — collateral damage). Now guarded behind `__main__`, with a unittest entry added; both runners read the same CASES table (⛔ no second copy of assertions). Direct run: ALL OK; discover: 7 tests OK.
