@@ -2,17 +2,23 @@
 
 `[中文](CHANGELOG.md) · [English](CHANGELOG.en.md)`
 
-## 未发版（2026-12-02）· 命名补一句出处
+> 本记录按推送批次记日期段：每个日期段即当时 main 上可用的状态，条目降为三级标题。
+
+## 2026-12-02
+
+### 命名补一句出处
 
 - README 命名行补谢灵运与罗浮山出处、「罗列／浮沉」对句与蛇的姿态，读者不必另翻考据卷。
 
-## 未发版（2026-11-27）· 磁盘回收：测试入口守卫＋缓存只读盘点
+## 2026-11-27
+
+### 磁盘回收：测试入口守卫＋缓存只读盘点
 
 - **`tests/test_spacing.py` 修入口**：打印与 `sys.exit` 原写在模块顶层，unittest discover 一 import 就 SystemExit，整仓测试被这一份文件炸停（用例全绿却闸红，属误伤）。现收进 `__main__` 守卫，另加 unittest 入口，两条跑法共读同一张 CASES 表（⛔ 不另存第二份断言）。直跑 ALL OK、discover 7 tests OK。
 - **新增 `tools/cache_report.py`**：零依赖只读盘点（种类/路径/体积/可再生证据/回收风险，现算不另存计数）；node_modules 有 package.json＋lock 双证，回收口 `npm ci` 只作建议、人确认后执行；git 缺位时 ignore 判定静默降级。⛔ results/ 真值与资产未动。
 - 依据一次调研；改动留工作区等人签字，⛔ 不自动提交。
 
-## 未发版（2026-11-27）· 跨引擎闸加静态降级
+### 跨引擎闸加静态降级
 
 > 依据：一张卡的同构调研与优雅降级优化（2026-11-27）。
 
@@ -24,7 +30,7 @@
 - **丢了什么**：`gap_em`（源码写 0.25em ≠ 浏览器画出 0.25em）、`element_delta` / `empty_spans_delta`（元素边界与两缝包 span 的像素差）。
 - **未动**：`results/` 下的既有实测读数、`cjk-typo.css` 规则本体、`selfcheck.py` 的 A1–A4 断言链。
 
-## 未发版（2026-11-27）· 分支保护：加 quality-gate 汇总门
+### 分支保护：加 quality-gate 汇总门
 
 - **问题**：仓库此前无分支保护，任何人可直推 main；本地对账与 jsdom 回归再全，远端也没人拦。
 - **改法**：`selfcheck.yml` 末尾加 `quality-gate` 汇总 job（`needs: [checks, engines]`、`if: always()`）：自检与引擎对账都必须 success，红／取消／跳过一律判红。
@@ -32,7 +38,9 @@
 - **配套**：main 分支保护 required `quality-gate`、`strict: true`、`enforce_admins: true`；此后走 PR，直推 main 会被拒。
 - **未动**：判据、`tools/selfcheck.py`、`tests/` 与卷册。
 
-## 未发版（2026-11-23）
+## 2026-11-23
+
+### 外部代码审查（GitHub Copilot CLI 只读模式）1 中 2 低
 
 外部代码审查（GitHub Copilot CLI 只读模式）1 中 2 低：
 
@@ -40,7 +48,7 @@
 - **README 说清了 `.cjk` 的实际作用**：它只关掉引擎自动间距，四分空来自 `.mx` 空盒或脚本插的 `cjk-spacing` 元素；原来两步写法让人以为引了样式就有默认四分空。
 - **`measure_pw.mjs` 遇未知引擎不再假通过**：`--engine typo` 原本循环全跳过、`failed` 为空、退出码 0；现在前置校验并退出 2。
 
-## 未发版（2026-11-23，第二批：CI 门禁）
+### 第二批：CI 门禁
 
 CI 审查（GitHub Copilot CLI 只读模式）3 中 3 低，采纳如下：
 
@@ -50,7 +58,7 @@ CI 审查（GitHub Copilot CLI 只读模式）3 中 3 低，采纳如下：
 - **CI 改**：三个第三方 action pin 到 commit SHA（注释留 `# v4` / `# v5`）。
 - **不采纳**：`check_engines.py` 的 darwin 限制。Linux CI 没有苹方／宋体，缺字体时引擎本就不加间隙，把这条差异当门禁只会造出假红；口径已在脚本注释与 `docs/判据表.md` 证据列写清。
 
-## 0.1.1 之后（未发版）
+## 0.1.1 之后
 
 把「Safari 与 Firefox 未实测」这件事做实。
 

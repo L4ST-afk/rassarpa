@@ -2,17 +2,23 @@
 
 [中文](CHANGELOG.md) · English
 
-## Unreleased (2026-12-02) · naming gains its source line
+> This log records date sections per push batch; a dated section is the state of main at that time.
+
+## 2026-12-02
+
+### naming gains its source line
 
 - The README naming line now carries the Xie Lingyun / Mount Luofu source, the 罗列／浮沉 couplet and the snake's posture, so readers need not open a separate volume.
 
-## Unreleased (2026-11-27) · Disk reclaim: test-entry guard + read-only cache inventory
+## 2026-11-27
+
+### Disk reclaim: test-entry guard + read-only cache inventory
 
 - **`tests/test_spacing.py` entry fixed**: printing and `sys.exit` used to live at module top level, so unittest discover hit SystemExit on import and halted the whole suite (cases all green yet gate red — collateral damage). Now guarded behind `__main__`, with a unittest entry added; both runners read the same CASES table (⛔ no second copy of assertions). Direct run: ALL OK; discover: 7 tests OK.
 - **New `tools/cache_report.py`**: zero-dependency read-only inventory (kind / path / size / rebuild evidence / reclaim risk, computed live, no stored counts). node_modules carries package.json + lockfile as dual evidence; the `npm ci` reclaim route is a suggestion only, executed after human confirmation. Ignore coverage degrades silently when git is absent. ⛔ results/ truth and assets untouched.
 - Per one task card; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
 
-## Unreleased (2026-11-27) · The cross-engine gate gains a static fallback
+### The cross-engine gate gains a static fallback
 
 > Basis: one task card's — structural-analogy survey and graceful-degradation refit (2026-11-27).
 
@@ -24,7 +30,7 @@
 - **What is lost**: `gap_em` (0.25em in source is not 0.25em as painted), and `element_delta` / `empty_spans_delta` (pixel deltas that exist only once measured).
 - **Untouched**: the measured readings under `results/`, the rule bodies in `cjk-typo.css`, and the A1–A4 assertion chain in `selfcheck.py`.
 
-## Unreleased (2026-11-27) · Branch protection: add quality-gate aggregate
+### Branch protection: add quality-gate aggregate
 
 - **Problem**: no branch protection; anyone could push straight to main, so the remote never checked anything.
 - **Change**: a `quality-gate` aggregate job at the end of `selfcheck.yml` (`needs: [checks, engines]`, `if: always()`): both must succeed; failure, cancellation, or skip turns it red.
@@ -32,7 +38,9 @@
 - **Alongside**: main now requires `quality-gate`, `strict: true`, `enforce_admins: true`; everything goes through PRs.
 - **Untouched**: criteria, `tools/selfcheck.py`, `tests/`, and the volumes.
 
-## Unreleased (2026-11-23)
+## 2026-11-23
+
+### Unreleased (2026-11-23)
 
 External code review (GitHub Copilot CLI, read-only), 1 medium / 2 low:
 
@@ -40,7 +48,7 @@ External code review (GitHub Copilot CLI, read-only), 1 medium / 2 low:
 - **README states what `.cjk` actually does**: it only disables the engine's automatic spacing; the quarter-em gap comes from `.mx` boxes or the `cjk-spacing` elements the script inserts.
 - **`measure_pw.mjs` no longer passes on an unknown engine**: `--engine typo` used to skip every engine, leave `failed` empty and exit 0; it is now validated up front and exits 2.
 
-## Unreleased (2026-11-23, second batch: CI gate)
+### Unreleased (2026-11-23, second batch: CI gate)
 
 CI review (GitHub Copilot CLI, read-only), 3 medium / 3 low, adopted as follows:
 
