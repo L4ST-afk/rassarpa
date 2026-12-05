@@ -1,4 +1,4 @@
-# 罗蛇 · Rassarpa
+# 罗蛇Rassarpa
 
 [![selfcheck](https://github.com/L4ST-afk/rassarpa/actions/workflows/selfcheck.yml/badge.svg)](https://github.com/L4ST-afk/rassarpa/actions/workflows/selfcheck.yml)
 [![Release](https://img.shields.io/github/v/release/L4ST-afk/rassarpa?color=2f6f4f)](https://github.com/L4ST-afk/rassarpa/releases/latest)
