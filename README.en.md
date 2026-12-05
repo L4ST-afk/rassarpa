@@ -7,10 +7,6 @@
 
 <img src="docs/cover.jpg" alt="Rassarpa — snake scales coiled into an S, deep green and amber, over the line '汉一格，西一词，相接空四分'" width="720">
 
-> **In one line**: When Chinese meets Latin or digits, should that gap exist and how wide — four measured readings plus one line of CSS.
-> **When you need it**: Laying out mixed-script pages, or teaching an agent punctuation compression and line-break rules.
-> **Start here**: the four readings below; scripts in `tools/`.
-
 Rassarpa is a rule set — plus two small scripts and one stylesheet — for Chinese text that carries English words and Arabic digits. It handles one seam: the gap between an ideograph and a Latin run, and everything that decision touches.
 
 Chinese name 罗蛇 (luó shé); Rassarpa is the Latin name, taken from Xie Lingyun's *Luofu Shan Fu*. Package, directory and branch names all use `rassarpa` — search either 罗蛇 or Rassarpa.
