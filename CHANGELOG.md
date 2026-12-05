@@ -10,11 +10,11 @@
 
 - **`tests/test_spacing.py` 修入口**：打印与 `sys.exit` 原写在模块顶层，unittest discover 一 import 就 SystemExit，整仓测试被这一份文件炸停（用例全绿却闸红，属误伤）。现收进 `__main__` 守卫，另加 unittest 入口，两条跑法共读同一张 CASES 表（⛔ 不另存第二份断言）。直跑 ALL OK、discover 7 tests OK。
 - **新增 `tools/cache_report.py`**：零依赖只读盘点（种类/路径/体积/可再生证据/回收风险，现算不另存计数）；node_modules 有 package.json＋lock 双证，回收口 `npm ci` 只作建议、人确认后执行；git 缺位时 ignore 判定静默降级。⛔ results/ 真值与资产未动。
-- 依据航卡 `skills-disk-reclaim-p1`；改动留工作区等人签字，⛔ 不自动提交。
+- 依据一次调研；改动留工作区等人签字，⛔ 不自动提交。
 
 ## 未发版（2026-11-27）· 跨引擎闸加静态降级
 
-> 依据：航卡 github-mirror-skills-refit-p1 的同构调研与优雅降级优化（2026-11-27）。
+> 依据：一张卡的同构调研与优雅降级优化（2026-11-27）。
 
 - **缺口**：`check_engines.py` 判的是渲染出来的读数（间隙多少 em、元素边界差多少 px），要 Node + Playwright + 一份 `results/*-pw.json`。三者缺一，主闸只能报「跑不成」。但三条不变式里有两条本来就能在源码上判。
 - **新增 `tools/static_engines.py`**：纯标准库，不起浏览器、不联网。① `.cjk` 根容器必须显式写 `text-autospace: no-autospace`（不声明＝交给引擎默认值）；② `cjk_spacing.mix_text()` 跑自带 ASCII 空格的串必须逐字相等；③ `.mx` 盒宽度折算必须等于 0.25em。

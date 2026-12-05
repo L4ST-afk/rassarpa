@@ -10,11 +10,11 @@
 
 - **`tests/test_spacing.py` entry fixed**: printing and `sys.exit` used to live at module top level, so unittest discover hit SystemExit on import and halted the whole suite (cases all green yet gate red — collateral damage). Now guarded behind `__main__`, with a unittest entry added; both runners read the same CASES table (⛔ no second copy of assertions). Direct run: ALL OK; discover: 7 tests OK.
 - **New `tools/cache_report.py`**: zero-dependency read-only inventory (kind / path / size / rebuild evidence / reclaim risk, computed live, no stored counts). node_modules carries package.json + lockfile as dual evidence; the `npm ci` reclaim route is a suggestion only, executed after human confirmation. Ignore coverage degrades silently when git is absent. ⛔ results/ truth and assets untouched.
-- Per task card `skills-disk-reclaim-p1`; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
+- Per one task card; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
 
 ## Unreleased (2026-11-27) · The cross-engine gate gains a static fallback
 
-> Basis: voyage card github-mirror-skills-refit-p1 — structural-analogy survey and graceful-degradation refit (2026-11-27).
+> Basis: one task card's — structural-analogy survey and graceful-degradation refit (2026-11-27).
 
 - **Gap**: `check_engines.py` judges rendered readings — gap in em, element-boundary delta in px — which needs Node, Playwright and a `results/*-pw.json`. With any of the three missing the main gate could only report "could not run". Yet two of the three invariants were always judgeable from source.
 - **New `tools/static_engines.py`**: standard library only, no browser, no network. ① the `.cjk` root container must declare `text-autospace: no-autospace` explicitly (not declaring means handing it to the engine default); ② `cjk_spacing.mix_text()` must return a string carrying an ASCII space unchanged, character for character; ③ the `.mx` box width must fold to 0.25em.
