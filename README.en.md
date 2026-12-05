@@ -1,4 +1,4 @@
-# Rassarpa · CJK–Latin mixed typesetting
+# Rassarpa (罗蛇)
 
 [![selfcheck](https://github.com/L4ST-afk/rassarpa/actions/workflows/selfcheck.yml/badge.svg)](https://github.com/L4ST-afk/rassarpa/actions/workflows/selfcheck.yml)
 [![Release](https://img.shields.io/github/v/release/L4ST-afk/rassarpa)](https://github.com/L4ST-afk/rassarpa/releases/latest)
